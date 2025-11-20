@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peking Restaurant - Authentic Chinese Cuisine - Glen Allen, VA</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter (for body) and Noto Serif SC (for headings) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Custom Styles -->
+    <style>
+        /* Apply the fonts using Tailwind's 'theme' extension */
+        .font-body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-heading {
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        /* Simple scroll-padding-top for sticky nav */
+        html {
+            scroll-padding-top: 80px;
+            /* Adjust this to match your navbar's height */
+        }
+
+        /* NEW: Styles for the Back to Top button */
+        #back-to-top {
+            transition: opacity 0.3s ease-in-out;
+        }
+    </style>
+    <script>
+        // Custom Tailwind configuration
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        body: ['Inter', 'sans-serif'],
+                        heading: ['"Noto Serif SC"', 'serif'],
+                    },
+                    colors: {
+                        // A modern, deep red and a rich gold for the "cultural vibe"
+                        'brand-red': '#991B1B', // was b91c1c
+                        'brand-gold': '#FBBF24', // was fde047
+                    }
+                }
+            }
+        }
+
+        // NEW: JavaScript for the Back to Top button
+        function setupBackToTop() {
+            const btn = document.getElementById('back-to-top');
+            if (!btn) return;
+
+            // Show or hide the button based on scroll position
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) { // Show after 300px of scrolling
+                    btn.classList.remove('opacity-0', 'invisible');
+                    btn.classList.add('opacity-100', 'visible');
+                } else {
+                    btn.classList.remove('opacity-100', 'visible');
+                    btn.classList.add('opacity-0', 'invisible');
+                }
+            });
+
+            // Smooth scroll to top on click
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // Run all setup functions when the page is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            setupTabs();
+            setupBackToTop(); // Add this call
+        });
+    </script>
+</head>
+
+<body class="font-body bg-gray-50 relative">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/95 backdrop-blur-sm shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo / Restaurant Name -->
+                <a href="#" class="font-heading text-2xl md:text-3xl font-bold text-brand-red">
+                    Peking Restaurant
+                </a>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" class="text-gray-700 hover:text-brand-red transition duration-300">Home</a>
+                    <a href="#story" class="text-gray-700 hover:text-brand-red transition duration-300">Our Story</a>
+                    <a href="#menu" class="text-gray-700 hover:text-brand-red transition duration-300">Menu</a>
+                    <a href="#location" class="text-gray-700 hover:text-brand-red transition duration-300">Location</a>
+                </div>
+
+                <!-- Order Button -->
+                <a href="tel:804-270-9898" class="bg-brand-red text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-red-800 transition duration-300 shadow-sm">
+                    Call to Order
+                </a>
+            </div>
+            <!-- Mobile Navigation (Simple: just links to sections) -->
+            <div class="md:hidden flex justify-center space-x-4 sm:space-x-6 pb-4">
+                <a href="#story" class="text-gray-700 hover:text-brand-red transition duration-300">Our Story</a>
+                <a href="#menu" class="text-gray-700 hover:text-brand-red transition duration-300">Menu</a>
+                <a href="#location" class="text-gray-700 hover:text-brand-red transition duration-300">Location</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero Section -->
+        <section class="relative h-[60vh] min-h-[400px] bg-gray-800 text-white">
+            <!-- Background Image -->
+            <img 
+                src="http://googleusercontent.com/image_collection/image_retrieval/3733159842456590924" 
+                alt="A delicious, professionally prepared Peking Duck dish" 
+                class="absolute inset-0 w-full h-full object-cover"
+                onerror="this.style.opacity=0"
+            >
+            <!-- Dark Overlay for Readability -->
+            <div class="absolute inset-0 bg-black/50"></div>
+            
+            <!-- Hero Content -->
+            <div class="relative container mx-auto px-4 sm:px-6 lg:px-8 h-full flex flex-col justify-center items-center text-center">
+                <h1 class="font-heading text-4xl sm:text-5xl md:text-6xl font-bold drop-shadow-lg">
+                    Authentic Chinese Cuisine
+                </h1>
+                <p class="mt-4 text-lg sm:text-xl max-w-2xl drop-shadow-md">
+                    Experience the taste of tradition. Serving Glen Allen for decades with passion and flavor.
+                </p>
+                <a href="#menu" class="mt-8 bg-brand-gold text-brand-red px-8 py-3 rounded-lg font-bold text-lg hover:bg-amber-300 transition duration-300 shadow-lg">
+                    View Full Menu
+                </a>
+            </div>
+        </section>
+
+        <!-- Current Status / Update Section -->
+        <!-- This is the critical update from their old site, now made clean and prominent -->
+        <section class="bg-brand-red text-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center">
+                <h2 class="font-heading text-2xl font-bold">Important Update</h2>
+                <p class="mt-2 text-lg max-w-3xl mx-auto">
+                    We are currently OPEN for DINE-IN, TAKEOUT, & DELIVERY!
+                    <span class="block mt-1 opacity-90">To qualify for delivery, orders must be $20 minimum and within a 4-mile radius from our location.</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- NEW: Our Story Section -->
+        <section id="story" class="py-16 sm:py-24 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <!-- Image for Story -->
+                    <div>
+                        <img 
+                            src="https://placehold.co/600x400/991B1B/ffffff?text=Peking+Restaurant" 
+                            alt="The Peking Restaurant storefront or classic photo" 
+                            class="rounded-lg shadow-xl aspect-video object-cover"
+                            onerror="this.src='https://placehold.co/600x400/991B1B/ffffff?text=Our+Story'"
+                        >
+                    </div>
+                    <!-- Story Text -->
+                    <div class="text-gray-700">
+                        <h2 class="font-heading text-3xl font-bold text-brand-red mb-6">
+                            Our Story
+                        </h2>
+                        <p class="text-lg mb-4">
+                            Welcome to Peking Restaurant! For over 30 years, our family has been proud to serve the Glen Allen and Richmond communities, sharing the authentic flavors of our home.
+                        </p>
+                        <p class="mb-4">
+                            It all started with a simple dream: to create a place where friends and families could gather for a delicious meal, made with the freshest ingredients and traditional recipes passed down through generations.
+                        </p>
+                        <p>
+                            We're honored to be a part of your celebrations, your weeknight dinners, and your special moments. Thank you for letting us share our passion with you.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Info Section -->
+        <section id="location" class="py-16 sm:py-24 bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <!-- Location & Contact Info -->
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-md">
+                        <h2 class="font-heading text-3xl font-bold text-brand-red mb-6">
+                            Visit Us
+                        </h2>
+                        
+                        <div class="space-y-4 text-gray-800">
+                            <div>
+                                <h3 class="font-semibold text-lg">Address</h3>
+                                <p class="text-gray-700">
+                                    8904 West Broad Street<br>
+                                    Glen Allen, VA 23294
+                                </p>
+                                <a href="https://www.google.com/maps/dir/?api=1&destination=8904+West+Broad+Street+Glen+Allen+VA+23294" target="_blank" rel="noopener noreferrer" class="text-brand-red font-medium hover:underline">
+                                    Get Directions
+                                </a>
+                            </div>
+
+                            <div>
+                                <h3 class="font-semibold text-lg">Call Us</h3>
+                                <a href="tel:804-270-9898" class="text-gray-700 hover:underline text-lg">
+                                    (804) 270-9898
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hours -->
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-md">
+                        <h2 class="font-heading text-3xl font-bold text-brand-red mb-6">
+                            Restaurant Hours
+                        </h2>
+                        <ul class="space-y-2 text-gray-800 text-lg">
+                            <li class="flex justify-between border-b border-gray-200 pb-2">
+                                <span class="font-semibold">Sunday</span>
+                                <span>11:30 AM - 2:15 PM<br>4:30 PM - 9:00 PM</span>
+                            </li>
+                            <li class="flex justify-between border-b border-gray-200 pb-2">
+                                <span class="font-semibold">Monday - Friday</span>
+                                <span>11:30 AM - 2:15 PM<br>4:30 PM - 9:00 PM</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span class="font-semibold">Saturday</span>
+                                <span>4:30 PM - 9:00 PM</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: Chef's Recommendations Section -->
+        <section id="recommendations" class="py-16 sm:py-24 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="font-heading text-4xl font-bold text-brand-red text-center mb-12">
+                    Chef's Recommendations
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Recommendation Card 1 -->
+                    <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden group">
+                        <img 
+                            src="https://placehold.co/600x400/FBBF24/333333?text=Peking+Duck" 
+                            alt="Peking Duck" 
+                            class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                            onerror="this.src='https://placehold.co/600x400/FBBF24/333333?text=Signature+Dish'"
+                        >
+                        <div class="p-6">
+                            <h3 class="font-heading text-2xl font-semibold text-gray-900 mb-2">Peking Duck</h3>
+                            <p class="text-gray-600 mb-4">Our world-famous signature dish, crispy, tender, and flavorful. (Must be ordered in advance)</p>
+                            <span class="font-semibold text-brand-red text-lg">$41.50</span>
+                        </div>
+                    </div>
+                    <!-- Recommendation Card 2 -->
+                    <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden group">
+                        <img 
+                            src="https://placehold.co/600x400/991B1B/ffffff?text=General+Tso's+Chicken" 
+                            alt="General Tso's Chicken" 
+                            class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                            onerror="this.src='https://placehold.co/600x400/991B1B/ffffff?text=Fan+Favorite'"
+                        >
+                        <div class="p-6">
+                            <h3 class="font-heading text-2xl font-semibold text-gray-900 mb-2">General Tso's Chicken</h3>
+                            <p class="text-gray-600 mb-4">A fan favorite, perfectly crispy chicken tossed in our sweet and spicy signature sauce.</p>
+                            <span class="font-semibold text-brand-red text-lg">$13.95</span>
+                        </div>
+                    </div>
+                    <!-- Recommendation Card 3 -->
+                    <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden group">
+                        <img 
+                            src="https://placehold.co/600x400/333333/ffffff?text=Dragon+Phoenix+Soup" 
+                            alt="Dragon Phoenix Soup" 
+                            class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                            onerror="this.src='https://placehold.co/600x400/333333/ffffff?text=House+Special'"
+                        >
+                        <div class="p-6">
+                            <h3 class="font-heading text-2xl font-semibold text-gray-900 mb-2">Dragon Phoenix Soup</h3>
+                            <p class="text-gray-600 mb-4">A rich, comforting broth with shrimp, chicken, and fresh vegetables. Perfect for two.</p>
+                            <span class="font-semibold text-brand-red text-lg">$9.50</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="py-16 sm:py-24 bg-gray-100">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="font-heading text-4xl font-bold text-brand-red text-center mb-12">
+                    Our Menu
+                </h2>
+
+                <!-- Menu Tabs -->
+                <div class="flex justify-center mb-8" role="tablist" aria-label="Menu Tabs">
+                    <button role="tab" aria-selected="true" aria-controls="dinner-menu"
+                        class="px-6 py-3 font-semibold rounded-l-lg transition duration-300 bg-brand-red text-white">
+                        Dinner Menu
+                    </button>
+                    <button role="tab" aria-selected="false" aria-controls="lunch-menu"
+                        class="px-6 py-3 font-semibold rounded-r-lg transition duration-300 bg-gray-200 text-gray-700">
+                        Luncheon Specials
+                    </button>
+                </div>
+
+                <!-- Menu Content -->
+                <div>
+                    <!-- Dinner Menu Panel -->
+                    <div id="dinner-menu" role="tabpanel">
+                        <!-- Appetizers -->
+                        <div>
+                            <h3 class="font-heading text-2xl text-center font-bold text-gray-900 mb-6 border-b-2 border-brand-gold pb-2">
+                                Appetizers
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 max-w-4xl mx-auto">
+                                <!-- Menu Item -->
+                                <div class="menu-item">
+                                    <div class="flex justify-between">
+                                        <h4 class="font-semibold text-gray-900">A1. Vegetables Spring Roll</h4>
+                                        <span class="font-semibold text-brand-red">$2.00</span>
+                                    </div>
+                                </div>
+                                <!-- Menu Item -->
+                                <div class="menu-item">
+                                    <div class="flex justify-between">
+                                        <h4 class="font-semibold text-gray-900">A2. Shanghai Spring Roll</h4>
+                                        <span class="font-semibold text-brand-red">$2.10</span>
+                                    </div>
+                                </div>
+                                <!-- Menu Item -->
+                                <div class="menu-item">
+                                    <div class="flex justify-between">
+                                        <h4 class="font-semibold text-gray-900">A3. Crispy Chicken Wings (6)</h4>
+                                        <span class="font-semibold text-brand-red">$7.95</span>
+                                    </div>
+                                </div>
+                                <!-- Menu Item -->
+                                <div class="menu-item">
+                                    <div class="flex justify-between">
+                                        <h4 class="font-semibold text-gray-900">A4. Tender Steak On A Stick (4)</h4>
+                                        <span class="font-semibold text-brand-red">$8.25</span>
+                                    </div>
+                                </div>
+                                <!-- Menu Item -->
+                                <div class="menu-item">
+                                    <div class="flex justify-between">
+                                        <h4 class="font-semibold text-gray-900">A6. Peking Dumpling (Steamed) (6)</h4>
+                                        <span class="font-semibold text-brand-red">$7.95</span>
+                                    </div>
+                                </div>
+                                <!-- Menu Item -->
+                                <div class="menu-item">
+                                    <div class="flex justify-between">
+                                        <h4 class="font-semibold text-gray-900">A7. Pan Fried Dumpling (Pot Stickers) (6)</h4>
+                                        <span class="font-semibold text-brand-red">$8.25</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Poultry -->
+                        <div class="mt-12">
+                            <h3 class="font-heading text-2xl text-center font-bold text-gray-900 mb-6 border-b-2 border-brand-gold pb-2">
+                                Poultry
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 max-w-4xl mx-auto">
+                                <!-- Menu Item -->
+                                <div class="menu-item">
+                                    <div class="flex justify-between">
+                                        <h4 class="font-semibold text-gray-900">201. Tai-Chien Chicken</h4>
+                                        <span class="font-semibold text-brand-red">$12.95</span>
+                                    </div>
+                                    <p class="text-sm text-gray-600">Diced chicken stir-fried with celery, green peppers and carrot in a spicy red pepper sauce.</p>
+                                </div>
+                                <!-- Menu Item -->
+                                <div class="menu-item">
+                                    <div class="flex justify-between">
+                                        <h4 class="font-semibold text-gray-900">202. Chicken Velvet</h4>
+                                        <span class="font-semibold text-brand-red">$12.95</span>
+                                    </div>
+                                    <p class="text-sm text-gray-600">Sliced tender chicken breast sauteed with fresh mushrooms and fresh vegetables in a light sauce.</p>
+                                </div>
+                                <!-- Menu Item -->
+                                <div class="menu-item">
+                                    <div class="flex justify-between">
+                                        <h4 class="font-semibold text-gray-900">203. Sweet & Sour Chicken</h4>
+                                        <span class="font-semibold text-brand-red">$12.95</span>
+                                    </div>
+                                </div>
+                                <!-- Menu Item -->
+                                <div class="menu-item">
+                                    <div class="flex justify-between">
+                                        <h4 class="font-semibold text-gray-900">204. Kung Pao Chicken</h4>
+                                        <span class="font-semibold text-brand-red">$13.95</span>
+                                    </div>
+                                    <p class="text-sm text-gray-600">Diced chicken stir-fried with crunchy vegetables in a spicy brown sauce. Garnished with Virginia peanuts.</p>
+                                </div>
+                                <!-- Menu Item -->
+                                <div class="menu-item">
+                                    <div class="flex justify-between">
+                                        <h4 class="font-semibold text-gray-900">208. Chicken With Broccoli</h4>
+                                        <span class="font-semibold text-brand-red">$13.95</span>
+                                    </div>
+                                </div>
+                                <!-- Menu Item -->
+                                <div class="menu-item">
+                                    <div class="flex justify-between">
+                                        <h4 class="font-semibold text-gray-900">214. Sesame Chicken</h4>
+                                        <span class="font-semibold text-brand-red">$13.95</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Luncheon Specials Panel (Hidden by default) -->
+                    <div id="lunch-menu" role="tabpanel" class="hidden">
+                        <div class="text-center max-w-3xl mx-auto">
+                            <h3 class="font-heading text-2xl font-bold text-gray-900 mb-2">
+                                Luncheon Specials
+                            </h3>
+                            <p class="text-gray-700 mb-6">
+                                Monday - Friday 11:30 AM - 2:15 PM.<br>
+                                All meals served with Fried Rice or Brown Rice and choice of Egg Drop, Hot & Sour, Wonton Soup, or a Spring Roll.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 max-w-4xl mx-auto">
+                            <!-- Lunch Item -->
+                            <div class="menu-item">
+                                <div class="flex justify-between">
+                                    <h4 class="font-semibold text-gray-900">Kung Pao Chicken</h4>
+                                    <span class="font-semibold text-brand-red">$10.50</span>
+                                </div>
+                            </div>
+                            <!-- Lunch Item -->
+                            <div class="menu-item">
+                                <div class="flex justify-between">
+                                    <h4 class="font-semibold text-gray-900">Szechuan Chicken</h4>
+                                    <span class="font-semibold text-brand-red">$10.50</span>
+                                </div>
+                            </div>
+                            <!-- Lunch Item -->
+                            <div class="menu-item">
+                                <div class="flex justify-between">
+                                    <h4 class="font-semibold text-gray-900">Sweet & Sour Chicken</h4>
+                                    <span class="font-semibold text-brand-red">$10.50</span>
+                                </div>
+                            </div>
+                            <!-- Lunch Item -->
+                            <div class="menu-item">
+                                <div class="flex justify-between">
+                                    <h4 class="font-semibold text-gray-900">Moo-Goo Chicken</h4>
+                                    <span class="font-semibold text-brand-red">$10.50</span>
+                                </div>
+                            </div>
+                            <!-- Lunch Item -->
+                            <div class="menu-item">
+                                <div class="flex justify-between">
+                                    <h4 class="font-semibold text-gray-900">Moo-Goo Shrimp</h4>
+                                    <span class="font-semibold text-brand-red">$11.50</span>
+                                </div>
+                            </div>
+                            <!-- Lunch Item -->
+                            <div class="menu-item">
+                                <div class="flex justify-between">
+                                    <h4 class="font-semibold text-gray-900">Shrimp Szechuan</h4>
+                                    <span class="font-semibold text-brand-red">$11.50</span>
+                                </div>
+                            </div>
+                            <!-- Lunch Item -->
+                            <div class="menu-item">
+                                <div class="flex justify-between">
+                                    <h4 class="font-semibold text-gray-900">Ming Dynasty Shrimp</h4>
+                                    <span class="font-semibold text-brand-red">$11.50</span>
+                                </div>
+                            </div>
+                            <!-- Lunch Item -->
+                            <div class="menu-item">
+                                <div class="flex justify-between">
+                                    <h4 class="font-semibold text-gray-900">Green Pepper Steak</h4>
+                                    <span class="font-semibold text-brand-red">$11.20</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Disclaimer -->
+                <p class="text-center text-gray-500 text-sm mt-12">
+                    * Prices and menu items are subject to change without notice. Please confirm prices when ordering.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- NEW: Testimonials Section -->
+        <section id="testimonials" class="py-16 sm:py-24 bg-gray-100">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="font-heading text-4xl font-bold text-brand-red text-center mb-12">
+                    What Our Customers Say
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Testimonial Card 1 -->
+                    <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col justify-between">
+                        <p class="text-gray-700 italic">"Absolutely amazing... I'm allergic to MSG... Notice what's front and center on the menu... No MSG restaurant! The Wonton Soup was some of the best I have ever had... Fabulous service, extremely well developed flavors. So worth the drive!"</p>
+                        <p class="font-semibold text-brand-red mt-4">- Laura W.</p>
+                    </div>
+                    <!-- Testimonial Card 2 -->
+                    <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col justify-between">
+                        <p class="text-gray-700 italic">"Always consistent with their food, love this place. Take out order ready when I arrived as promised. Shrimp toast... excellent... fried beef rice very generous portion. The food and service is always GREAT!"</p>
+                        <p class="font-semibold text-brand-red mt-4">- Ken D.</p>
+                    </div>
+                    <!-- Testimonial Card 3 -->
+                    <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col justify-between">
+                        <p class="text-gray-700 italic">"Very delicious and gave us a good portion especially for the price. The lady upfront was very professional and quick. The inside looked so nice and luxurious."</p>
+                        <p class="font-semibold text-brand-red mt-4">- Ayari M.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Google Map Section -->
+        <section class="h-[400px] md:h-[500px]">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3161.42398595903!2d-77.5562866846877!3d37.6166709797887!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89b11736611f7c35%3A0x6b43d038317c227!2sPeking%20Restaurant!5e0!3m2!1sen!2sus!4v1678888888888!5m2!1sen!2sus"
+                width="100%"
+                height="100%"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Google Map of Peking Restaurant location"
+            ></iframe>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
+            <p class="font-heading text-xl font-bold text-white">Peking Restaurant</p>
+            <p class="mt-2">
+                8904 West Broad Street, Glen Allen, VA 23294
+            </p>
+            <p class="mt-1">
+                <a href="tel:804-20-9898" class="hover:underline">(804) 270-9898</a>
+            </p>
+            <!-- New Footer Nav -->
+            <div class="mt-6 mb-6 flex justify-center space-x-6">
+                <a href="#" class="text-sm hover:underline">Home</a>
+                <a href="#story" class="text-sm hover:underline">Our Story</a>
+                <a href="#menu" class="text-sm hover:underline">Menu</a>
+                <a href="#location" class="text-sm hover:underline">Location</a>
+            </div>
+            <p class="mt-4 text-sm">
+                &copy; <span id="current-year"></span> Peking Restaurant. All Rights Reserved.
+            </p>
+            <p class="text-xs text-gray-500 mt-2">
+                <!-- This is where YOU put your credit! -->
+                Website by J.R. Tucker High School FBLA
+            </p>
+        </div>
+    </footer>
+
+    <!-- NEW: Back to Top Button -->
+    <a href="#" id="back-to-top" class="fixed bottom-6 right-6 bg-brand-red text-white p-3 rounded-full shadow-lg hover:bg-red-800 transition duration-300 z-50 opacity-0 invisible" aria-label="Back to top">
+        <!-- Simple SVG Arrow Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+    </a>
+
+    <script>
+        // Simple script to get the current year for the footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+
+</body>
+</html>
